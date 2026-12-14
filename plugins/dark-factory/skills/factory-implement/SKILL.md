@@ -26,7 +26,7 @@ If `factory/project/status.md` doesn't exist, the repo predates the board: stop 
 3. Check:
    - [ ] It has `factory:ready` and `factory:go`.
    - [ ] The acceptance criteria are verifiable.
-   - [ ] Blocking dependencies are Done (or merged).
+   - [ ] Blocking dependencies are Done (or merged). An API dependency only needs its contract merged: build against its mock.
    - [ ] Size ≤ `rules.max_ticket_size`.
    - [ ] There is no other open PR for the same ticket.
    - [ ] The Project docs marked **required** in the Context section can be read (see step 2), or the ticket summarizes what's needed.
@@ -45,7 +45,10 @@ If `factory/project/status.md` doesn't exist, the repo predates the board: stop 
 
 - Branch per `repo.branch_pattern`, from `repo.base_branch`.
 - Do only what the acceptance criteria ask. Out-of-scope findings go as a note in the PR (proposed ticket), not in the diff.
-- Tests for new logic. Run `repo.tests` and make them pass.
+- Tests for new logic, added to the shared test setup (`repo.test_setup`) when there is one: add this ticket's cases and data there, don't build a separate setup.
+- If the ticket defines or consumes an API contract (`repo.contracts`), the code matches it; a change to the contract is out of scope unless the ticket asks for it.
+- Run `repo.tests` and make them pass.
+- Working several tickets in one run: each has its own branch and git worktree. Never two tickets in one branch or PR.
 - Commits per `repo.commit_pattern`.
 - Never write secrets into the code or the repo.
 

@@ -31,7 +31,7 @@ All methods also look at:
 
 1. **Flow:** where work piles up (To Do, In Progress, Review).
 2. **Backlog quality:** % of started work with `factory:ready`; tickets that look like logs (created already Done or titled as finished work).
-3. **Factory:** tickets processed, average review rounds, escalated cases, and setup gaps on the status board.
+3. **Factory:** tickets processed, average review rounds, escalated cases, approved PRs waiting for a person (count and median wait vs. `factory.max_awaiting_human`), and setup gaps on the status board. If people are the bottleneck, recommend fewer tickets with `factory:go`, not a higher `factory.parallel`.
 
 Scrum, in the **last week** of the sprint (`w` = `sprint.weeks`): recommendations aim at closing — what to finish, what to drop now and what to prepare for planning. Waterfall, in the last week before a milestone: the same, aimed at the milestone.
 

@@ -34,8 +34,8 @@ If `factory/project/status.md` doesn't exist, stop and ask for `/dark-factory:fa
 |---|---|---|
 | 1 | Is each acceptance criterion met? Verify it in code or a test, one by one. | Yes |
 | 2 | Does the PR do something the ticket doesn't ask for? (extra scope) | Yes |
-| 3 | Does it respect the docs, the requirements and the decisions in the Project docs cited in Context? Does it contradict a business rule? | Yes |
-| 4 | Are there tests for the new logic, and do they pass? | Yes |
+| 3 | Does it respect the docs, the requirements and the decisions in the Project docs cited in Context? Does it contradict a business rule? Does it match the API contract it defines or consumes (`repo.contracts`)? | Yes |
+| 4 | Are there tests for the new logic, in the shared test setup (`repo.test_setup`) if there is one, and do they pass? | Yes |
 | 5 | Does it break something existing: data, permissions, multi-company isolation, traceability? Does it add a secret to the repo? | Yes |
 | 6 | Does it reuse what exists or open a parallel path? | Yes, if it duplicates a flow |
 | 7 | Repo conventions, readability, naming | No (suggestion) |

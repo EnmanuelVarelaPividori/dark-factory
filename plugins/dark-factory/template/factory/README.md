@@ -24,6 +24,7 @@ factory/
 │   ├── daily-check.md      Daily board check
 │   ├── weekly-review.md    Weekly review (sprint, flow or milestone)
 │   ├── sprint-review.md    Close review (sprint, month or milestone)
+│   ├── sprint-planning.md  Planning: next period, waves of parallel tickets
 │   ├── factory-implement.md  Runner: implement a ticket
 │   └── factory-review.md     Runner: review a PR
 └── project/                ← THE ONLY PART THAT IS THIS PROJECT'S OWN
@@ -64,13 +65,16 @@ Open `project/status.md`. It shows, for the repo and the organization, what is �
        │
 1. PLAN          claude.ai Project: research, diagrams, docs → factory/project/docs/
        │
-2. TICKET        ticket-quality skill: duplicates, template, questions, Definition of Ready → backlog
+2. TICKET        ticket-quality skill: duplicates (also in related projects), template, questions, Definition of Ready → backlog
+       │          Contracts and the shared test setup first; audit mode checks a sprint or the backlog
+       │
+2b. PLAN PERIOD  Planning job: capacity, dependencies, waves of tickets that can run in parallel
        │
 3. BUILD         Implement runner: takes a Ready ticket with factory:go and opens a PR
        │
 4. REVIEW        Review runner: another session reviews the PR against ticket + docs. Review ↔ fix cycle (max N rounds)
        │
-5. MERGE         A developer reviews the final version and merges. Nothing merges without a person.
+5. MERGE         A developer reviews the final version and merges, in the merge windows. Nothing merges without a person.
 ```
 
 The rules of each step are in `rules.md`.
@@ -84,7 +88,8 @@ The rules of each step are in `rules.md`.
 | `jobs/daily-check.md` | Working days, before the daily | Haiku | Was any board rule broken today (WIP, stale, sprint capacity, flow or milestone date)? |
 | `jobs/weekly-review.md` | Weekly. In scrum mid-sprint, not with 1-week sprints. | Sonnet | How is the sprint, the flow or the milestone going, and what should we do this week? |
 | `jobs/sprint-review.md` | Runs weekly; reports at each sprint close (scrum), monthly (kanban) or at each milestone (waterfall) | Opus | Are we on track against the plan and the requirements? Will we make the date? |
-| `jobs/factory-implement.md` | Every 2 h in working hours | Sonnet | Implements a ticket or fixes a PR. |
+| `jobs/sprint-planning.md` | Before each sprint (scrum), weekly (kanban, waterfall), or on demand to replan | Opus | What goes in the next period, in what order, and which tickets can run at the same time? |
+| `jobs/factory-implement.md` | Every 2 h in working hours | Sonnet | Implements up to `factory.parallel` independent tickets or fixes PRs. |
 | `jobs/factory-review.md` | Every 2 h, 1 h offset | Opus | Reviews a PR in a new session. |
 
 The board checks are optional; which ones run in this project is in `project/setup/scheduled-tasks.md`. Every task uses the same short prompt: the project repo and which job to run. Everything else is read from the repo at run time. Details in `jobs/README.md`.
@@ -96,7 +101,7 @@ The board checks are optional; which ones run in this project is in `project/set
 | Skill | For |
 |---|---|
 | `dark-factory:factory-kickoff` | Install the factory with a guided interview, set up the organization side, resume, update and check status. |
-| `dark-factory:ticket-quality` | Create or refine tickets that meet the Definition of Ready. |
+| `dark-factory:ticket-quality` | Create, refine or audit tickets against the Definition of Ready, across related projects. |
 | `dark-factory:factory-implement` | Implement a Ready ticket and fix review findings. |
 | `dark-factory:factory-review` | Review a PR against its ticket and the docs. |
 

@@ -10,10 +10,10 @@ A ticket can be started — enter a sprint (scrum), be pulled into In Progress (
 - [ ] Description with a concrete example.
 - [ ] Verifiable acceptance criteria: each one can be marked met / not met by looking at the system or a test.
 - [ ] Traced to a requirement `R-x.y` in `factory/project/docs/01-requirements.md` or, if there is none, an explicit justification.
-- [ ] Epic assigned and dependencies listed; blocking ones are Done, or earlier in the same sprint.
+- [ ] Epic assigned and dependencies listed; blocking ones are Done, or earlier in the same sprint. An API dependency is met once its contract is merged (see *Contracts first*).
 - [ ] Size ≤ `rules.max_ticket_size` (in SP with story points, in working days without estimates). If larger, it is split before entering.
 - [ ] Type: core, configuration or client-specific.
-- [ ] No duplicates in the backlog.
+- [ ] No duplicates in the backlog, nor in the related projects (`project.related`).
 - [ ] A **Context** section with the Project docs the implementer has to read (path + why + required / reference), or `not applicable`. The essentials of those docs are summarized in the ticket.
 
 Only a ticket that meets all of them gets `factory:ready`. Without that label, the factory doesn't touch it.
@@ -36,6 +36,14 @@ Only a ticket that meets all of them gets `factory:ready`. Without that label, t
 - **No log tickets.** If the work is already done, it goes as a comment or subtask on the existing ticket. If there is no ticket, one that meets the DoR is created before continuing the work, not after.
 - **Batches:** more than `rules.batch_confirm` tickets in one load requires showing the draft and confirming before creating.
 - **Scope changes:** adding to the running sprint (scrum) or to a milestone already planned (waterfall) is a scope change: the daily check reports it. In kanban, reprioritizing the backlog is normal; what counts is WIP.
+- **Human review queue:** people review and merge factory PRs in the merge windows (`factory.merge_windows`). While `factory.max_awaiting_human` approved PRs wait, the factory starts no new ticket: a queue of PRs nobody reviews is not progress.
+
+## Planning
+
+- **Contracts first.** When a ticket builds an API that other tickets, teams or related projects use, its contract (schema, examples and a mock, in `repo.contracts`) is its own small ticket, planned first. Consumers depend on the contract, not on the implementation: they build against the mock in the same sprint or milestone, instead of waiting for the next one.
+- **Shared test setup first.** The test dataset, the isolation tests and the CI combinations are one ticket in the first sprint or milestone. Later tickets add their own cases to it (`repo.test_setup`); none builds a separate setup.
+- **Parallel work.** Tickets with no dependency between them and a different **Module** can run at the same time, up to `factory.parallel` in the factory. The planning job (`factory/jobs/sprint-planning.md`) groups each period's tickets into waves that can run together.
+- **Story IDs.** A new story takes its number from `ids.next_story`. A reference to another project's story uses its Jira key, never its `US-` number: those numbers are only unique inside one project.
 
 ## Labels
 
@@ -56,7 +64,7 @@ Only a ticket that meets all of them gets `factory:ready`. Without that label, t
 2. The review runner runs in a **new** session, without the implementer's reasoning. It answers `APPROVED` or `CHANGES` with numbered findings.
 3. With `CHANGES` it sets `factory:changes`; the implementer fixes only those findings and goes back to `factory:review`.
 4. At most `factory.review_rounds` rounds. No approval in the last one: `factory:needs-human` and a summary of the disagreement. Without a limit, two agents can argue forever.
-5. With `APPROVED`: `factory:approved`, and the developer reviews and merges.
+5. With `APPROVED`: `factory:approved`, and the developer reviews and merges, in the next merge window if the project has them.
 
 ## Language
 
@@ -71,6 +79,7 @@ Everything the agents write for people — tickets, PR bodies, review comments, 
 | General scope: problem, `R-x.y` requirements, backlog, plan | `factory/project/docs/` (repo) and its copy in the Project | Everyone |
 | Detailed research, decisions, diagrams, minutes | claude.ai Project (`claude.project` in the config) | Planners; the runners when the ticket asks in **Context** |
 | What's needed to implement a ticket | The ticket | Implementer and reviewer |
+| API contracts shared with other tickets or projects | `repo.contracts` | Implementer, reviewer, consumers |
 | Passwords, tokens, keys | **Never in the repo.** In the tools' own settings (connectors, CI secrets) | — |
 
 ## Never

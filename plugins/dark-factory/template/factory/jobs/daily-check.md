@@ -29,6 +29,7 @@ All methods:
 4. **Stale:** In Progress without changes for more than `rules.stale_days` working days.
 5. **Factory:** tickets with `factory:blocked` or `factory:needs-human`.
 6. **Setup:** required rows of the status board that are not ✅ (IDs).
+7. **Review queue:** factory PRs with `factory:approved` not merged, oldest first, with how long each has waited. Flag the ones that already missed a merge window (`factory.merge_windows`; without windows, more than 1 working day), and say if the count reached `factory.max_awaiting_human` (the factory is paused).
 
 By method:
 

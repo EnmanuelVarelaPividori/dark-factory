@@ -90,3 +90,33 @@ Replace the old Dark Factory block (it starts with the comment `Sección genéri
 - **claude.ai Project:** the copies of the config and the docs have to be renamed to the new paths (O4, ⏳ for whoever owns the Project, unless you can write to it).
 - **Scheduled tasks:** existing prompts keep working, since they point to `factory/jobs/<job>.md`, whose names didn't change. Offer to update their prompt to the English wording.
 - **Tickets and PRs already written** keep their Spanish headings and paths: agents read them through the *Legacy names* table in `factory/STRUCTURE.md`. Don't rewrite them.
+
+## Before 0.8.0 — contracts first, parallel work, review queue, planning job
+
+### 1. Config keys
+
+Add the new keys, carrying every existing value over unchanged:
+
+| Key | Value for an existing project |
+|---|---|
+| `project.related` | Ask: **None** · the detected related projects · type them |
+| `ids.next_story` | Highest `US-` number in `02-product-backlog.md` and in Jira titles, + 1 |
+| `repo.contracts` | Detected folder, or `—` |
+| `repo.test_setup` | Detected setup, or `—` |
+| `factory.parallel` | `1` |
+| `factory.max_awaiting_human` | `team.size` + 1 |
+| `factory.merge_windows` | `—`; offer windows when `team.size` ≤ 3 |
+
+`factory.review_rounds` keeps its value. If it is above 2 and `team.size` ≤ 3, offer 2 in one question: **Lower to 2 (recommended)** · **Keep it**. Never change it silently.
+
+### 2. Extension targets
+
+In `factory/project/extensions/factory-implement.md`, rewrite the target `"2. Pick a single piece of work"` → `"2. Pick the work"`. Show the change before applying it.
+
+### 3. Scheduled tasks
+
+Add the `sprint-planning` row to `factory/project/setup/scheduled-tasks.md`, with **On** = No, and offer it as in phase 4.4. Existing tasks keep working: no job file was renamed.
+
+### 4. Tickets already written
+
+They have no **API contract** line, and may lack **Module**. The runner takes a ticket without **Module** only on its own, so nothing runs in parallel by mistake. Offer `ticket-quality` *Audit mode* on the active sprint or milestone to fill them in; don't rewrite tickets without confirmation.

@@ -25,6 +25,7 @@ This repo uses **Dark Factory**. This file tells any AI agent (Claude Code, Code
     │   ├── daily-check.md     GENERIC · Job: daily check
     │   ├── weekly-review.md   GENERIC · Job: weekly review (sprint, flow or milestone)
     │   ├── sprint-review.md   GENERIC · Job: close review (sprint, month or milestone)
+    │   ├── sprint-planning.md GENERIC · Job: planning — next period, waves of parallel tickets
     │   ├── factory-implement.md  GENERIC · Job: implement runner
     │   └── factory-review.md     GENERIC · Job: review runner
     └── project/               THIS PROJECT'S OWN
@@ -56,7 +57,7 @@ This repo uses **Dark Factory**. This file tells any AI agent (Claude Code, Code
 8. **No secrets in the repo.** Every file under `factory/` is pushed and shared by the team: never write passwords, tokens, API keys or personal data. Those live in the tools' own settings.
 9. **Detailed research doesn't go in the repo.** When the project uses a claude.ai Project (`claude.project` is not `—`), it lives there. If a ticket cites Project docs in its **Context** section, read them if you have access; if a required doc isn't accessible and the ticket isn't enough, don't guess: mark the ticket blocked with a comment. Don't copy research into the repo.
 10. **Docs are the source of truth for scope.** When they exist, before implementing, read the story in `02-product-backlog.md` and its requirements in `01-requirements.md`. If the ticket contradicts the docs, say so on the ticket and in the PR; never pick silently.
-11. **Work rules are in `factory/rules.md`.** In particular: only tickets with `factory:ready` and `factory:go`, one ticket = one branch = one PR, no scope changes, never merge.
+11. **Work rules are in `factory/rules.md`.** In particular: only tickets with `factory:ready` and `factory:go`, one ticket = one branch = one PR, no scope changes, never merge. References to another project's story use its Jira key.
 12. **Files outside `factory/`.** `CLAUDE.md`, `AGENTS.md` and `.claude/settings.json` can hold the repo's own content besides the factory's: add, don't replace.
 
 ## Legacy names (before 0.7.0)

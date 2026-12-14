@@ -7,7 +7,8 @@ Headings and field names stay in English exactly as below, so the runners can fi
 ```markdown
 **Epic:** EP-xx · **Requirements:** R-x.y, R-x.z · **Type:** core | configuration | client-specific
 **Module:** <module> · **Priority:** MUST | SHOULD | COULD · **SP:** 1 | 2 | 3 | 5 (omit without estimates)
-**Dependencies:** US-xxx (Done) · US-yyy (earlier in this sprint or milestone)
+**Dependencies:** US-xxx (Done) · US-yyy (earlier in this sprint or milestone) · ABC-123 (another project: always its Jira key)
+**API contract:** none | defines `<path in repo.contracts>` | consumes `<path>` or <contract ticket>
 
 ## 1. Story
 AS A <role>
@@ -43,6 +44,12 @@ Example: <a concrete case with real data: who, what they enter, what they see af
 - **The essentials go in the ticket.** If a Project decision defines how to implement, summarize it in the description or in an acceptance criterion; the doc is for going deeper.
 - Mark each doc as **required** (it can't be implemented well without reading it) or **reference** (it helps, but the ticket is enough).
 - No relevant docs in the Project: `- Project: not applicable`.
+
+## Metadata the planning uses
+
+- **Module** decides what can run in parallel: two tickets with the same module never run at the same time. A ticket without it runs alone.
+- **US-xxx** numbers come from `ids.next_story`. To point to another project's story, use its Jira key.
+- **API contract:** a ticket that builds an API others use is preceded by a contract ticket. Its criteria: the contract in `repo.contracts` with request and response examples, a mock consumers can run, and a test that checks the implementation against the contract. A consumer lists the contract ticket in **Dependencies** and builds against the mock.
 
 ## Verifiable criteria
 
