@@ -66,6 +66,10 @@ Find out which tools this session actually has, silently. You'll show the result
 | `repo.branch_pattern`, `repo.commit_pattern` | Patterns in `git branch -r` and `git log --oneline -30` |
 | `repo.tests` | CI workflows, `README`, `package.json`, `composer.json`, `Makefile` |
 | `repo.stack` | Manifests, local environment (`.ddev/`, `docker-compose`), folders with own code |
+| `repo.contracts` | OpenAPI / JSON Schema / typed schema files and the folder that holds them |
+| `repo.test_setup` | Shared fixtures, seed datasets, isolation tests, the CI matrix |
+| `ids.next_story` | Highest `US-` number in `02-product-backlog.md` and in Jira titles, + 1 |
+| `project.related` | Other Jira projects that this one's tickets link to; sibling repos with a `factory/` folder |
 | `jira.*` | With the Atlassian connector: site, cloudId, projects, issue type IDs, story points and sprint fields (`getJiraIssueTypeMetaWithFields`), boards |
 | `team.timezone` | The session's time zone |
 | `work.method` | Jira: active or closed sprints → scrum; a board without sprints → kanban; phases with dates in the docs → waterfall |
@@ -118,6 +122,7 @@ From here on, speak `project.language`.
 | Jira project | The detected projects (up to 3) · type another key |
 | How the team works (`work.method`) | Detected first: Scrum — sprints · Kanban — continuous flow · Waterfall — phases and milestones · Not sure, explain |
 | Use a claude.ai Project? | Yes (recommended when there is real research or more than one person plans) · Not now |
+| Related projects that share APIs, people or scope (`project.related`) | None · the detected ones (multi-select) · type `<Jira key> <repo URL>` |
 
 Detect the method from Jira when you can: active or closed sprints → scrum; a board without sprints → kanban; a plan with phases and dates in the docs → waterfall. If the person picks "Not sure", explain in one line each and ask again.
 
@@ -175,6 +180,8 @@ If yes: its name (options: the current Project's, if you are in one · type a na
 | Commit messages | The detected convention · `{jira_key}: {summary}` · Conventional commits: `feat({jira_key}): {summary}` |
 | Test commands | The commands found in CI · There are no tests yet · type them |
 | Stack and scope | Show what you detected: Confirm (recommended) · Correct it (free text) |
+| API contracts (`repo.contracts`) | The detected folder · No shared APIs · type a folder |
+| Shared test setup (`repo.test_setup`) | The detected setup · Not yet: plan it as the first ticket (recommended) · type a path |
 
 **Factory**
 
@@ -182,10 +189,12 @@ If yes: its name (options: the current Project's, if you are in one · type a na
 |---|---|
 | How tickets enter the factory (`factory.trigger`) | A — a person adds `factory:go`, runners check every 2 h (recommended) · B — Jira Automation calls CI right away |
 | WIP per person | 1 · 2 (recommended) · 3 |
-| Review rounds before asking a person | 2 · 3 (recommended) · 4 |
+| Review rounds before asking a person | 2 (recommended) · 3 · 4 |
+| Tickets the factory works at the same time (`factory.parallel`) | 1 (recommended to start) · 2 · 3 |
+| Merge windows (`factory.merge_windows`) | 11:30 and 16:30 (recommended for teams of up to 3) · Once a day, after the daily · No fixed windows |
 | Report channels (multi-select) | Push · Email · Jira comment |
 
-Derived without asking: `team.size` from the members; scrum `sprint.working_days` = N × 5 and `rules.stale_days` = max(2, N + 1); kanban and waterfall `rules.stale_days` = 3; `rules.batch_confirm` = 5. Keys of the methods not in use are `—`.
+Derived without asking: `team.size` from the members; scrum `sprint.working_days` = N × 5 and `rules.stale_days` = max(2, N + 1); kanban and waterfall `rules.stale_days` = 3; `rules.batch_confirm` = 5; `factory.max_awaiting_human` = `team.size` + 1; `ids.next_story` as detected. Keys of the methods not in use are `—`.
 
 **Planning docs.** Show what you found and which fixed name each maps to: `00-problem-analysis.md`, `01-requirements.md`, `02-product-backlog.md`, `03-delivery-plan.md`. Ask per doc found: **Move it under the fixed name (recommended)** · **Copy it, keep the original** · **Leave it**.
 
@@ -242,7 +251,7 @@ Only if `factory.trigger` = A; otherwise R6 is —.
 
 ### 4.4 Board checks (O6)
 
-Optional. Ask as a multi-select, with what each one answers for `work.method` (table in `factory/jobs/README.md`): **Daily check** · **Weekly review** (scrum: only if N ≥ 2) · **Close review**. Recommend all that apply. Create the chosen ones as in 4.3 (standalone, read access, automatic approval is a ⏳ setting for the person) and mark the rest as off in the guide.
+Optional. Ask as a multi-select, with what each one answers for `work.method` (table in `factory/jobs/README.md`): **Daily check** · **Weekly review** (scrum: only if N ≥ 2) · **Close review** · **Planning**. Recommend all that apply. Create the chosen ones as in 4.3 (standalone, read access, automatic approval is a ⏳ setting for the person) and mark the rest as off in the guide.
 
 ### 4.5 claude.ai Project (O3, O4, O5)
 

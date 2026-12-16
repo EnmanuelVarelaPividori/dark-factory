@@ -40,7 +40,7 @@ Run it again any time to resume, update the template, check the status ("check t
 └── factory/
     ├── README.md  STRUCTURE.md  ARCHITECTURE.md  CHECKLIST.md  rules.md  VERSION    generic
     ├── templates/ticket.md                                                       generic
-    ├── jobs/  README.md  daily-check.md  weekly-review.md  sprint-review.md
+    ├── jobs/  README.md  daily-check.md  weekly-review.md  sprint-review.md  sprint-planning.md
     │          factory-implement.md  factory-review.md                            generic
     └── project/                                                                  the project's own
         ├── config.md          settings, incl. project.language

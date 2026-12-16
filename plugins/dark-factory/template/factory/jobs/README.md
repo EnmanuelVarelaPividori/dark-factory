@@ -1,12 +1,13 @@
 # Scheduled tasks
 
-Up to five tasks per project. The files in this folder are generic: each one is the full instruction of a job and reads the project's own values from `factory/project/` at run time, including the way of working (`work.method`: scrum, kanban or waterfall). Which tasks are on in this project, with their schedule and model, is in `factory/project/setup/scheduled-tasks.md`, written by the kickoff.
+Up to six tasks per project. The files in this folder are generic: each one is the full instruction of a job and reads the project's own values from `factory/project/` at run time, including the way of working (`work.method`: scrum, kanban or waterfall). Which tasks are on in this project, with their schedule and model, is in `factory/project/setup/scheduled-tasks.md`, written by the kickoff.
 
 | Job | File | Model | Scrum | Kanban | Waterfall | Runs if… |
 |---|---|---|---|---|---|---|
 | Daily check | `daily-check.md` | Haiku | Board rules before the daily | Same, with flow rules | Same, with milestone rules | Chosen in the interview |
 | Weekly review | `weekly-review.md` | Sonnet | Mid-sprint review | Flow review | Milestone progress review | Chosen in the interview (scrum: only if `sprint.weeks` ≥ 2) |
 | Close review | `sprint-review.md` | Opus | At each sprint close | Monthly forecast | At each milestone | Chosen in the interview |
+| Planning | `sprint-planning.md` | Opus | Before each sprint: plan, waves, critical path | Next 2 weeks, in waves | Current and next milestone, in waves | Chosen in the interview; also run by a person to replan |
 | Factory — implement | `factory-implement.md` | Sonnet | — | — | — | `factory.trigger` = A |
 | Factory — review | `factory-review.md` | Opus | — | — | — | `factory.trigger` = A |
 
@@ -32,6 +33,7 @@ Local time in `team.timezone`. Daily check time: 20 min before `team.daily_time`
 | Daily check | `CRON_TZ=<zone> <mm> <hh> * * 1-5` | same | same |
 | Weekly review | Weekly on working day `D+2`, `D` = `sprint.start_day`: `CRON_TZ=<zone> 40 10 * * <D+2>` | Weekly on `work.review_day`: `CRON_TZ=<zone> 40 10 * * <day>` | Same as kanban |
 | Close review | Weekly on day `D`: `CRON_TZ=<zone> 10 8 * * <D>`. The job reports only if a sprint closed. | Weekly on Monday: `CRON_TZ=<zone> 10 8 * * 1`. The job reports only on the first Monday of the month. | Weekly on Monday: `CRON_TZ=<zone> 10 8 * * 1`. The job reports only if a milestone was due or finished in the last 7 days. |
+| Planning | Weekly on the working day before `D`: `CRON_TZ=<zone> 20 15 * * <D-1>` (`D` = Monday → Friday, 5). The job plans only if a sprint starts within 3 working days. | Weekly on `work.review_day`: `CRON_TZ=<zone> 20 11 * * <day>` | Same as kanban |
 | Factory — implement | `CRON_TZ=<zone> 12 8-18/2 * * 1-5` | same | same |
 | Factory — review | `CRON_TZ=<zone> 47 9-19/2 * * 1-5` | same | same |
 

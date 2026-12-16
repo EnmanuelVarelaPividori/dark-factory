@@ -14,6 +14,7 @@ description: The scheduled tasks chosen for this project — which ones are on, 
 | `[TODO] daily-check` | `daily-check.md` | TODO | TODO | TODO | Haiku | Standalone | Read | Yes | ⏳ |
 | `[TODO] weekly-review` | `weekly-review.md` | TODO | TODO | TODO | Sonnet | Standalone | Read | Yes | ⏳ |
 | `[TODO] sprint-review` | `sprint-review.md` | TODO | TODO | TODO | Opus | Standalone | Read | Yes | ⏳ |
+| `[TODO] sprint-planning` | `sprint-planning.md` | TODO | TODO | TODO | Opus | Standalone | Read | Yes | ⏳ |
 | `[TODO] factory-implement` | `factory-implement.md` | TODO | TODO | TODO | Sonnet | TODO | Push | TODO | ⏳ |
 | `[TODO] factory-review` | `factory-review.md` | TODO | TODO | TODO | Opus | TODO | Push | TODO | ⏳ |
 
