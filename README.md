@@ -67,6 +67,7 @@ dark-factory/
     ├── skills/
     │   ├── factory-kickoff/           Setup assistant: install, organization setup, status, update (+ migrations.md)
     │   ├── ticket-quality/            Tickets that meet the Definition of Ready
+    │   ├── architecture-doc/          Architecture document (SAD) from the code and the docs
     │   ├── factory-implement/         Implement a Ready ticket
     │   └── factory-review/            Review a PR against its ticket
     └── template/                      What gets copied to each repo, shaped like the repo root
@@ -81,6 +82,7 @@ dark-factory/
 |---|---|---|
 | `dark-factory:factory-kickoff` | Claude Code or a claude.ai Project | Setup assistant: interview, install, organization setup, status board, updates. |
 | `dark-factory:ticket-quality` | claude.ai Project (as an account skill) or Claude Code | Create or refine tickets. |
+| `dark-factory:architecture-doc` | Claude Code (reads the code) | Write, update or audit the architecture document (SAD). |
 | `dark-factory:factory-implement` | Scheduled task or Claude Code | Implement a ticket and fix findings. |
 | `dark-factory:factory-review` | Scheduled task | Review a PR in an independent session. |
 

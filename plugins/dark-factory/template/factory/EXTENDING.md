@@ -20,7 +20,7 @@ How this project's factory is customized, always through a chat with Claude. Cla
 | Tell the skills which MCP connectors, apps or sources to use for context | `context.md` | Context source |
 | Change the scope (requirements, backlog, plan) | `docs/0X-*.md` | Doc |
 
-`<name>` is one of: `ticket-quality`, `factory-implement`, `factory-review`, `daily-check`, `weekly-review`, `sprint-review`, `sprint-planning`, `rules`, `ticket`. An extension of `factory-implement` or `factory-review` applies to the skill and to its scheduled job.
+`<name>` is one of: `ticket-quality`, `architecture-doc`, `factory-implement`, `factory-review`, `daily-check`, `weekly-review`, `sprint-review`, `sprint-planning`, `rules`, `ticket`. An extension of `factory-implement` or `factory-review` applies to the skill and to its scheduled job.
 
 Anything else (a new job, a new label, a change to how the runners pick work, a change to the status board) is a change to the generic system: propose it in the dark-factory repo instead.
 

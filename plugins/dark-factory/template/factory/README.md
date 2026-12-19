@@ -102,6 +102,7 @@ The board checks are optional; which ones run in this project is in `project/set
 |---|---|
 | `dark-factory:factory-kickoff` | Install the factory with a guided interview, set up the organization side, resume, update and check status. |
 | `dark-factory:ticket-quality` | Create, refine or audit tickets against the Definition of Ready, across related projects. |
+| `dark-factory:architecture-doc` | Write, update or audit the architecture document (SAD): modules, data model and structures, contracts, decisions. |
 | `dark-factory:factory-implement` | Implement a Ready ticket and fix review findings. |
 | `dark-factory:factory-review` | Review a PR against its ticket and the docs. |
 

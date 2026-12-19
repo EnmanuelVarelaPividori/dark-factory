@@ -23,7 +23,7 @@ If `factory/project/status.md` doesn't exist, stop and ask for `/dark-factory:fa
 
 1. `CLAUDE.md`, `factory/STRUCTURE.md`, `factory/rules.md` and `factory/project/config.md`.
 2. The ticket: acceptance criteria, `R-x.y` requirements, type (core / configuration / client). Older tickets may use Spanish headings: see *Legacy names* in `factory/STRUCTURE.md`.
-3. The story in `factory/project/docs/02-product-backlog.md` and the requirements cited in `factory/project/docs/01-requirements.md`, if those docs exist.
+3. The story in `factory/project/docs/02-product-backlog.md` and the requirements cited in `factory/project/docs/01-requirements.md`, if those docs exist. If `factory/project/docs/04-architecture.md` exists, the ticket's module, its entities and data structures, its contracts and the accepted decisions (`ADR-n`).
 4. The Project docs in the ticket's **Context** section, if the session has access (`project_read` by path). Without access, review against the ticket and say so in the comment.
 5. The full diff and the tests. If you can, run `repo.tests`.
 6. Previous review rounds on the PR (any comment starting with `## factory-review`, in any language): don't repeat findings already resolved and don't change criteria between rounds.
@@ -34,7 +34,7 @@ If `factory/project/status.md` doesn't exist, stop and ask for `/dark-factory:fa
 |---|---|---|
 | 1 | Is each acceptance criterion met? Verify it in code or a test, one by one. | Yes |
 | 2 | Does the PR do something the ticket doesn't ask for? (extra scope) | Yes |
-| 3 | Does it respect the docs, the requirements and the decisions in the Project docs cited in Context? Does it contradict a business rule? Does it match the API contract it defines or consumes (`repo.contracts`)? | Yes |
+| 3 | Does it respect the docs, the requirements and the decisions in the Project docs cited in Context and the accepted `ADR-n` in `04-architecture.md`? Does it contradict a business rule? Does it match the API contract it defines or consumes (`repo.contracts`)? | Yes |
 | 4 | Are there tests for the new logic, in the shared test setup (`repo.test_setup`) if there is one, and do they pass? | Yes |
 | 5 | Does it break something existing: data, permissions, multi-company isolation, traceability? Does it add a secret to the repo? | Yes |
 | 6 | Does it reuse what exists or open a parallel path? | Yes, if it duplicates a flow |

@@ -8,7 +8,7 @@
     {
       "name": "dark-factory",
       "source": "./plugins/dark-factory",
-      "description": "Skills factory-kickoff, ticket-quality, factory-implement and factory-review."
+      "description": "Skills factory-kickoff, ticket-quality, architecture-doc, factory-implement and factory-review."
     }
   ]
 }
