@@ -42,7 +42,8 @@ This repo uses **Dark Factory**. This file tells any AI agent (Claude Code, Code
             ├── 00-problem-analysis.md
             ├── 01-requirements.md       Requirements with IDs R-x.y
             ├── 02-product-backlog.md    Stories with a Requirements field
-            └── 03-delivery-plan.md     Sprints, flow priorities or milestones, per work.method
+            ├── 03-delivery-plan.md     Sprints, flow priorities or milestones, per work.method
+            └── 04-architecture.md      Optional · Architecture document (SAD): modules, data model, contracts, decisions
 ```
 
 ## Rules for agents

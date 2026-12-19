@@ -120,3 +120,10 @@ Add the `sprint-planning` row to `factory/project/setup/scheduled-tasks.md`, wit
 ### 4. Tickets already written
 
 They have no **API contract** line, and may lack **Module**. The runner takes a ticket without **Module** only on its own, so nothing runs in parallel by mistake. Offer `ticket-quality` *Audit mode* on the active sprint or milestone to fill them in; don't rewrite tickets without confirmation.
+
+## Before 0.9.0 — architecture document
+
+Nothing to rename. `factory/project/docs/04-architecture.md` is optional and new:
+
+1. If the repo already has an architecture doc or SAD elsewhere (ex. `docs/architecture.md`), ask: **Move it under the fixed name (recommended)** · **Copy it, keep the original** · **Leave it**.
+2. If there is none, offer it once: **Write it now with `architecture-doc`** · **Later**. Never create it without confirmation.

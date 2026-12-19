@@ -196,7 +196,7 @@ If yes: its name (options: the current Project's, if you are in one · type a na
 
 Derived without asking: `team.size` from the members; scrum `sprint.working_days` = N × 5 and `rules.stale_days` = max(2, N + 1); kanban and waterfall `rules.stale_days` = 3; `rules.batch_confirm` = 5; `factory.max_awaiting_human` = `team.size` + 1; `ids.next_story` as detected. Keys of the methods not in use are `—`.
 
-**Planning docs.** Show what you found and which fixed name each maps to: `00-problem-analysis.md`, `01-requirements.md`, `02-product-backlog.md`, `03-delivery-plan.md`. Ask per doc found: **Move it under the fixed name (recommended)** · **Copy it, keep the original** · **Leave it**.
+**Planning docs.** Show what you found and which fixed name each maps to: `00-problem-analysis.md`, `01-requirements.md`, `02-product-backlog.md`, `03-delivery-plan.md`, and optionally `04-architecture.md` (an existing architecture doc or SAD; to build one, offer `architecture-doc` after install). Ask per doc found: **Move it under the fixed name (recommended)** · **Copy it, keep the original** · **Leave it**.
 
 - Full mode, then: **Convert to the factory format** (`R-x.y` IDs on requirements; stories with metadata, criteria as a checklist, `Dependencies` and `Requirements`; the delivery plan in the shape of `work.method`) · **Later** (pending item O1). For each missing doc: **Build it from the Project / the other docs** · **Leave it pending**. Contradictions: one question each, with the conflicting versions as the options.
 - Quick mode: converting and building become pending item O1.

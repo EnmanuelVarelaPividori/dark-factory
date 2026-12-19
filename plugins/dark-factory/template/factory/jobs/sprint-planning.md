@@ -42,7 +42,7 @@ If not: end with a single line, "Nothing to plan this week" (in `project.languag
 ## 4. Waves
 
 - Wave 1: planned tickets with no blocker inside the period. Wave n: tickets whose blockers are in earlier waves.
-- Inside a wave, tickets can run at the same time, except two with the same **Module** or without one: mark them as one after the other.
+- Inside a wave, tickets can run at the same time, except two with the same **Module** or without one: mark them as one after the other. If `factory/project/docs/04-architecture.md` exists, two modules where one *Depends on* the other count as the same; a **Module** not in its table is flagged.
 - **Critical path:** the longest chain by size. If it doesn't fit in the period, say so and what to cut or split.
 - Suggest which wave 1 tickets a person could give `factory:go`, up to `factory.parallel` + the developers' WIP (`rules.wip_per_person`). Never set `factory:go` yourself.
 
