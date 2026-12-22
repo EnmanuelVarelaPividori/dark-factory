@@ -127,3 +127,11 @@ Nothing to rename. `factory/project/docs/04-architecture.md` is optional and new
 
 1. If the repo already has an architecture doc or SAD elsewhere (ex. `docs/architecture.md`), ask: **Move it under the fixed name (recommended)** · **Copy it, keep the original** · **Leave it**.
 2. If there is none, offer it once: **Write it now with `architecture-doc`** · **Later**. Never create it without confirmation.
+
+## Before 0.9.1 — model versions (Opus 5.6)
+
+No renames. The version behind each model family is now in *Model versions* in `factory/jobs/README.md`.
+
+1. If the organization has zero data retention, Opus 5.6 may not be available: ask, and use Opus 5.5 in the steps below if so.
+2. In `factory/project/setup/scheduled-tasks.md`, add the version to the **Model** column (`Opus` → `Opus 5.6`, `Sonnet` → `Sonnet 5.6`, `Haiku` → `Haiku 5.5`). Keep any model the project chose that differs from the family suggested for that job. Show the change before applying it.
+3. The model a task runs on is set in the task itself, not in the repo. For each task that is on, change it if your tool can; otherwise O7 goes back to ⏳ for its owner, with the tasks to change in the note.

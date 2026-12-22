@@ -24,6 +24,7 @@ This repo is the **system**, not a project. It holds the Claude Code plugin and 
 | Rules (DoR, DoD, WIP, labels, review, language) | `plugins/dark-factory/template/factory/rules.md` |
 | Expected structure / instructions for agents / legacy names | `plugins/dark-factory/template/factory/STRUCTURE.md` |
 | Scheduled task prompts | `plugins/dark-factory/template/factory/jobs/` |
+| Model versions (Opus, Sonnet, Haiku) | *Model versions* in `plugins/dark-factory/template/factory/jobs/README.md` + the **Model** column of `template/factory/project/setup/scheduled-tasks.md` + a migration |
 | Config keys | `plugins/dark-factory/template/factory/project/config.md` + the skills and jobs that use them + a migration |
 | Status board rows | `plugins/dark-factory/template/factory/project/status.md` + *Verify* in `factory-kickoff` + the gate in `factory-implement` / `factory-review` |
 | Setup guides | `plugins/dark-factory/template/factory/project/setup/` + phase 4 of `factory-kickoff` |

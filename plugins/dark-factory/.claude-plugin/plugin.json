@@ -1,7 +1,7 @@
 {
   "name": "dark-factory",
   "displayName": "Dark Factory",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Generic factory/ template for each repo, a setup assistant with a shared status board, ticket quality, an architecture document (SAD), implementation of Ready tickets and PR review against the ticket.",
   "author": {
     "name": "Enmanuel Varela Pividori"
