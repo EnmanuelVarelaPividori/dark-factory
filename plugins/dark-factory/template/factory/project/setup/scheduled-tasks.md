@@ -11,12 +11,12 @@ description: The scheduled tasks chosen for this project — which ones are on, 
 
 | Task | Job file | On | Cron | Local time | Model | Where | Repo access | Auto-approve | Created |
 |---|---|---|---|---|---|---|---|---|---|
-| `[TODO] daily-check` | `daily-check.md` | TODO | TODO | TODO | Haiku | Standalone | Read | Yes | ⏳ |
-| `[TODO] weekly-review` | `weekly-review.md` | TODO | TODO | TODO | Sonnet | Standalone | Read | Yes | ⏳ |
-| `[TODO] sprint-review` | `sprint-review.md` | TODO | TODO | TODO | Opus | Standalone | Read | Yes | ⏳ |
-| `[TODO] sprint-planning` | `sprint-planning.md` | TODO | TODO | TODO | Opus | Standalone | Read | Yes | ⏳ |
-| `[TODO] factory-implement` | `factory-implement.md` | TODO | TODO | TODO | Sonnet | TODO | Push | TODO | ⏳ |
-| `[TODO] factory-review` | `factory-review.md` | TODO | TODO | TODO | Opus | TODO | Push | TODO | ⏳ |
+| `[TODO] daily-check` | `daily-check.md` | TODO | TODO | TODO | Haiku 5.5 | Standalone | Read | Yes | ⏳ |
+| `[TODO] weekly-review` | `weekly-review.md` | TODO | TODO | TODO | Sonnet 5.6 | Standalone | Read | Yes | ⏳ |
+| `[TODO] sprint-review` | `sprint-review.md` | TODO | TODO | TODO | Opus 5.6 | Standalone | Read | Yes | ⏳ |
+| `[TODO] sprint-planning` | `sprint-planning.md` | TODO | TODO | TODO | Opus 5.6 | Standalone | Read | Yes | ⏳ |
+| `[TODO] factory-implement` | `factory-implement.md` | TODO | TODO | TODO | Sonnet 5.6 | TODO | Push | TODO | ⏳ |
+| `[TODO] factory-review` | `factory-review.md` | TODO | TODO | TODO | Opus 5.6 | TODO | Push | TODO | ⏳ |
 
 - **Where:** the runners go inside the claude.ai Project when one is used, so they can read the docs tickets cite; otherwise standalone.
 - **On:** decided in the interview. Board checks are optional; the runners are on when `factory.trigger` = A.
@@ -36,7 +36,7 @@ Clone the repo and run the job defined in factory/jobs/<job>.md. Follow that fil
 
 `factory-kickoff` creates the tasks itself when the session can, runs each one once to test it, and marks **Created** ✅. What it cannot set from a session is left ⏳ for a person:
 
-1. Choose the model in each task's settings (status O7).
+1. Choose the model in each task's settings, in the version the table shows (from *Model versions* in `factory/jobs/README.md`; status O7).
 2. Turn on automatic approval for the board checks (they only read).
 3. If the project uses a claude.ai Project: move the two runners into it if they were created outside it (status R6).
 

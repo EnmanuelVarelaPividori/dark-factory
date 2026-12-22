@@ -13,6 +13,19 @@ Up to six tasks per project. The files in this folder are generic: each one is t
 
 The close review keeps the file name `sprint-review.md` so existing scheduled tasks keep working; it handles all three methods.
 
+### Model versions
+
+The job files, `factory/README.md` and `factory/CHECKLIST.md` name only the model family. This table says which version each one means:
+
+| Family | Version | Model ID |
+|---|---|---|
+| Opus | Opus 5.6 | `claude-opus-5-6` |
+| Sonnet | Sonnet 5.6 | `claude-sonnet-5-6` |
+| Haiku | Haiku 5.5 | `claude-haiku-5-5` |
+
+- **Effort:** where the task's settings offer it, start at `medium` and raise it only if the results fall short.
+- **Data retention:** Opus 5.6 requires 30-day data retention. An organization with zero data retention uses Opus 5.5 (`claude-opus-5-5`) instead, unless Anthropic has authorized it.
+
 ## 1. The prompt of every task
 
 The same for all; only the repo, branch and job change:
@@ -57,7 +70,7 @@ By hand, for each chosen job:
 1. New scheduled task with the name and prompt from section 1.
 2. Schedule per section 2.
 3. For the two runners: if the project uses a claude.ai Project, create the task **inside it**, so they can read the docs tickets cite in Context. Connectors: Atlassian. Project repo with read (checks) or push (runners). dark-factory repo with read if private.
-4. Model: the one in the table above, in the task's settings.
+4. Model: the family in the table above, in the version from *Model versions*, in the task's settings.
 5. Notifications per `reports.channels`.
 6. Automatic approval on the three board checks (they only read).
 7. Run it once by hand and check the result.
@@ -69,4 +82,5 @@ By hand, for each chosen job:
 |---|---|
 | A threshold, the team, the velocity or the throughput | Edit `factory/project/config.md`. Tasks read it on their next run. |
 | The method, sprint length, start day, review day or daily time | Run the kickoff: it updates the config, recomputes the schedule and updates the tasks. |
+| The versions in *Model versions* | Change the model in each task's settings and in `factory/project/setup/scheduled-tasks.md` (status O7). |
 | The project ends | Pause the tasks. |

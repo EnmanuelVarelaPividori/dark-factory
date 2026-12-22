@@ -243,7 +243,7 @@ A simple JQL on `jira.project` answers. If it fails: the fix is connecting the A
 
 Only if `factory.trigger` = A; otherwise R6 is —.
 
-1. Compute their schedule with `factory/jobs/README.md` and show it: name, cron, local time, suggested model, where it lives, connectors, push access.
+1. Compute their schedule with `factory/jobs/README.md` and show it: name, cron, local time, suggested model (with its version, from *Model versions* there), where it lives, connectors, push access.
 2. **If you can create scheduled tasks:** create them with the short prompt from `factory/jobs/README.md` (never config values or secrets in the prompt), notifications per `reports.channels`, then run each once and check the result.
 3. **Where they live:** with a claude.ai Project, they belong inside it. If this session is in that Project, create them here; if not, create them and add "move into the Project" as ⏳, or let the person create them from the Project — ask which. Without a Project, they are standalone tasks.
 4. The model of each task (O7) is set in the task's own settings: ⏳ for the person, unless your tool set it.
@@ -301,7 +301,7 @@ The single checklist, used at the end of phase 4 and in check-status mode. For e
 | O4 | Project used: `factory/project/config.md` and the 4 docs present in it with the same paths. Not used: — | If you can write to the Project |
 | O5 | A person confirms `ticket-quality` is an account skill | Person |
 | O6 | The board checks marked **On** in `setup/scheduled-tasks.md` exist | Create |
-| O7 | Each scheduled task has a model chosen (a person confirms unless the listing shows it) | Person |
+| O7 | Each scheduled task has a model chosen, in the version of *Model versions* in `factory/jobs/README.md` or another the project chose (a person confirms unless the listing shows it) | Person |
 | O8 | Each developer confirms `/plugin` shows `dark-factory` enabled | Person |
 | O9 | dark-factory repo public: —. Private: a person confirms read access for people and tasks | Person |
 | O10 | A ticket went through the full cycle to a human merge | Smoke test |
